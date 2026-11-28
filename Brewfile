@@ -1,23 +1,40 @@
 # command-line tools
 brew "ffmpeg"
 brew "gh"
+brew "git-filter-repo"
+brew "go"
+brew "herdr"
 brew "mas"
 brew "node"
+brew "python@3.13"
+brew "uv"
+
+# AI coding agents (Claude Code and Paperclip are installed by setup.sh)
+cask "codex"
+brew "opencode"
+brew "pi-coding-agent"
+
+# native build tools (voxel-game: godot-cpp + Windows cross-compile)
+brew "cmake"
+brew "mingw-w64"
+brew "ninja"
+brew "nlohmann-json"
 
 # apps
 cask "claude"
 cask "stats"
 cask "google-chrome"
-cask "rectangle"
 cask "ghostty"
-cask "visual-studio-code"
 cask "lm-studio"
 cask "blender"
 cask "godot"
-cask "obs"
-cask "vlc"
+cask "steam"
 
 # Mac App Store (sign in to the App Store app first)
 mas "Xcode", id: 497799835
 mas "uBlock Origin Lite", id: 6745342698
-mas "DaVinci Resolve", id: 571213070
+
+# Python tools (uv)
+uv "huggingface-hub"
+uv "mflux"
+uv "modal"

@@ -1,0 +1,8 @@
+# Tools installed per user (claude, uv tools, paperclipai)
+export PATH="$HOME/.local/bin:$PATH"
+
+# Hugging Face model weights live in one visible folder
+export HF_HOME="$HOME/Models/huggingface"
+
+# LM Studio CLI (lms)
+export PATH="$PATH:$HOME/.lmstudio/bin"
