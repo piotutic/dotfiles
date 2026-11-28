@@ -11,10 +11,9 @@ if ! up; then
     osascript -e 'display alert "Paperclip is not installed" message "Run: npx paperclipai install"'
     exit 1
   fi
-  # Runs under launchd, so the server outlives this launcher. Registered on demand only (no start at login).
-  paperclipai service install --no-start-now --no-start-on-login >/dev/null 2>&1
+  # Runs under launchd, so the server outlives this launcher and starts again at every login.
+  paperclipai service install --no-start-now >/dev/null 2>&1
   paperclipai service start >>"$LOG" 2>&1
-  launchctl disable "gui/$(id -u)/ing.paperclip.paperclipai"   # 'start' re-enables login start; keep it on demand
   for i in {1..90}; do up && break; sleep 1; done
   if ! up; then
     osascript -e "display alert \"Paperclip didn't start\" message \"Check: paperclipai service logs\""

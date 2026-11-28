@@ -21,22 +21,25 @@
 
 Settings are symlinks, so editing `~/.zshrc` edits the copy in this repo. Commit it afterwards.
 
+Not tracked on purpose: `~/.gitconfig` (this repo is public), `~/.config/gh` (sign-in),
+`~/.paperclip` (Paperclip's database and secrets), model weights in `~/Models`.
+
 ## Paperclip
 
-Open **Paperclip** from Spotlight, Launchpad or the Dock (drag it there from `~/Applications`
-on a new Mac). It starts the local server if needed and opens the dashboard in its own
-Chrome window. The server runs as an on-demand background service: it does not start at login.
+The Paperclip server is always on: a background service that starts at login and restarts
+itself if it crashes, so agents keep working with no window open. The **Paperclip** app
+(Spotlight, Launchpad or the Dock; drag it there from `~/Applications` on a new Mac) is just
+the dashboard window. On a new Mac, opening it once after `paperclipai onboard` registers the service.
 
 ```bash
-paperclipai service stop      # stop the server when you're done
 paperclipai service status    # is it running?
 paperclipai service logs      # if something looks wrong
+paperclipai service stop      # stop it until the next login (or next time you open the app)
+launchctl disable gui/$(id -u)/ing.paperclip.paperclipai   # stop starting at login
+launchctl enable gui/$(id -u)/ing.paperclip.paperclipai    # start at login again
 ```
 
 Changed the launcher? Rebuild the app: `zsh ~/dotfiles/macos/make-paperclip-app.sh`.
-
-Not tracked on purpose: `~/.gitconfig` (this repo is public), `~/.config/gh` (sign-in),
-`~/.paperclip` (Paperclip's database and secrets), model weights in `~/Models`.
 
 ## Notes
 
