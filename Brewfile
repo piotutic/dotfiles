@@ -21,6 +21,11 @@ brew "mingw-w64"
 brew "ninja"
 brew "nlohmann-json"
 
+# ClipPod CI runner (matches the PR check: bash 5 for scripts/check.sh, ffmpeg 8, Node 24)
+brew "bash"
+brew "ffmpeg@8"
+brew "node@24"
+
 # apps
 cask "claude"
 cask "stats"
