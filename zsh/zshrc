@@ -6,3 +6,6 @@ export HF_HOME="$HOME/Models/huggingface"
 
 # LM Studio CLI (lms)
 export PATH="$PATH:$HOME/.lmstudio/bin"
+
+# No usage telemetry from Paperclip
+export PAPERCLIP_TELEMETRY_DISABLED=1
