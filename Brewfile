@@ -6,6 +6,7 @@ brew "go"
 brew "herdr"
 brew "mas"
 brew "node"
+brew "pnpm"
 brew "python@3.13"
 brew "uv"
 
